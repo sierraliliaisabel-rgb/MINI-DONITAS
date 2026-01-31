@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antojitos Fortul | Dulzura Gourmet Artesanal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cafe: #3e2723;
+            --dorado: #b08968;
+            --crema: #fdf5e6;
+            --blanco: #ffffff;
+            --verde: #25D366;
+            --radius: 30px;
+        }
+
+        body { font-family: 'Fredoka', sans-serif; margin: 0; background-color: var(--crema); color: var(--cafe); scroll-behavior: smooth; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* HEADER - Imagen clara y mensaje directo */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), 
+                        url('https://images.unsplash.com/photo-1541167760496-162955ed8a9f?q=80&w=1500&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            height: 70vh; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; color: var(--cafe);
+            border-bottom: 6px solid var(--dorado); padding: 20px;
+        }
+        .hero h1 { font-size: 4.5rem; margin: 0; text-shadow: 2px 2px 8px rgba(255,255,255,0.9); }
+        .hero h2 { font-size: 2rem; margin: 10px 0; font-weight: 400; }
+        .hero p { font-size: 1.4rem; max-width: 700px; margin: 10px 0; background: rgba(255,255,255,0.7); padding: 10px 20px; border-radius: 15px; }
+
+        /* BARRA DE INFO */
+        .info-bar {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px; max-width: 1000px; margin: -50px auto 40px; padding: 30px;
+            background: var(--blanco); border-radius: var(--radius);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-top: 5px solid var(--dorado);
+            text-align: center;
+        }
+
+        /* GALERÍA CENTRAL - Imágenes Seleccionadas */
+        .gallery { padding: 40px 20px; text-align: center; max-width: 1100px; margin: auto; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-top: 30px; }
+        .gallery-item { background: white; border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .gallery-item img { width: 100%; height: 350px; object-fit: cover; }
+        .gallery-item h4 { margin: 15px 0; font-size: 1.6rem; color: var(--cafe); }
+
+        /* SECCIÓN DE PEDIDO */
+        .order-section { background: var(--cafe); padding: 80px 20px; }
+        .app-container { 
+            background: var(--blanco); max-width: 550px; margin: auto;
+            border-radius: var(--radius); overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            border: 3px solid var(--dorado);
+        }
+        .app-header { background: var(--dorado); color: white; padding: 20px; text-align: center; }
+        .section-form { padding: 30px; }
+
+        .grid-options { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .option-card { 
+            background: #f8f8f8; padding: 15px; border-radius: 20px; 
+            text-align: center; cursor: pointer; font-weight: bold; border: 2px solid transparent;
+        }
+        .option-card.active { border-color: var(--dorado); background: var(--crema); }
+
+        select, input, textarea { width: 100%; padding: 14px; margin-top: 10px; border-radius: 12px; border: 1px solid #ddd; font-family: inherit; box-sizing: border-box; }
+        .price-tag { background: var(--crema); padding: 15px; text-align: center; font-size: 2.5rem; font-weight: bold; color: var(--cafe); border-radius: 15px; margin: 25px 0; border: 2px dashed var(--dorado); }
+        
+        .btn-whatsapp { background: var(--verde); color: white; border: none; padding: 20px; border-radius: 60px; width: 100%; font-size: 1.2rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .nequi-info { background: #f3e5f5; padding: 12px; border-radius: 12px; margin: 15px 0; text-align: center; border: 1px solid #ce93d8; font-weight: bold; }
+
+        footer { text-align: center; padding: 50px; background: #2b1d1a; color: white; }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>Antojitos Fortul</h1>
+        <h2>Dulzura Gourmet Artesanal</h2>
+        <p>¡El toque dulce que tu día necesita!</p>
+        <a href="#ordenar" style="background:var(--dorado); color:white; padding: 12px 35px; border-radius:50px; text-decoration:none; font-weight:bold; margin-top:10px;">Armar Pedido Ahora</a>
+    </header>
+
+    <section class="info-bar">
+        <div>
+            <h3>🤝 Cómplices de Sorpresas</h3>
+            <p>¿Lejos de Fortul? Sorprende a tus seres queridos, nosotros entregamos el detalle por ti.</p>
+        </div>
+        <div>
+            <h3>🎉 Eventos y Fiestas</h3>
+            <p>Atendemos tus reuniones con el mejor sabor artesanal de la región.</p>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <h2>Nuestras Especialidades</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=800" alt="Mini Donas Gourmet">
+                <h4>Mini Donitas</h4>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1573821663912-569903755976?q=80&w=800" alt="Waffles Gourmet">
+                <h4>Waffles Gourmet</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="order-section" id="ordenar">
+        <div class="app-container">
+            <div class="app-header"><h3>Calcula tu Pedido</h3></div>
+            <div class="section-form">
+                <form id="orderForm">
+                    <div class="grid-options">
+                        <div class="option-card active" id="btnDonas" onclick="setProduct('donas')">🍩 Donitas</div>
+                        <div class="option-card" id="btnWaffles" onclick="setProduct('waffles')">🧇 Waffles</div>
+                    </div>
+
+                    <label>Tamaño / Caja:</label>
+                    <select id="sizeSelect" onchange="calculateTotal()"></select>
+
+                    <label>¿Adicionar Frutas?</label>
+                    <select id="fruitSelect" onchange="calculateTotal()">
+                        <option value="no">Sin Frutas</option>
+                        <option value="yes">Con Frutas (Fresas/Banano)</option>
+                    </select>
+
+                    <div style="background: #fdfdfd; padding: 15px; border-radius: 15px; margin-top: 15px; border: 1px solid #eee;">
+                        <label>Salsa Principal:</label>
+                        <select id="salsaSelect">
+                            <option value="Chocolate">Chocolate 🍫</option>
+                            <option value="Arequipe">Arequipe 🍯</option>
+                            <option value="Lecherita">Lecherita 🥛</option>
+                            <option value="Mora">Mora 🍇</option>
+                        </select>
+
+                        <label>Topping Favorito:</label>
+                        <select id="toppingSelect">
+                            <option value="Oreo">Oreo</option>
+                            <option value="Maní">Maní</option>
+                            <option value="Chips Blanco">Chips de chocolate blanco</option>
+                            <option value="Chips Negro">Chips de chocolate negro</option>
+                            <option value="M&M">M&M</option>
+                            <option value="Piazza">Piazza</option>
+                            <option value="Flips">Flips</option>
+                            <option value="Mini chips">Mini chips</option>
+                            <option value="Quipitos">Quipitos</option>
+                            <option value="Maxcoco">Maxcoco</option>
+                            <option value="Lluvia colores">Lluvia de colores</option>
+                            <option value="Browie">Browie</option>
+                        </select>
+                    </div>
+
+                    <div class="price-tag" id="totalDisplay">$0</div>
+
+                    <input type="text" id="userName" placeholder="Nombre de quien recibe">
+                    <input type="text" id="userAddress" placeholder="Dirección en Fortul">
+                    
+                    <select id="whatsappLine">
+                        <option value="3227404204">Línea: 322 740 4204</option>
+                        <option value="3209880295">Línea: 320 988 0295</option>
+                    </select>
+
+                    <div class="nequi-info">
+                        💰 PAGO NEQUI: 3227404204
+                    </div>
+
+                    <button type="button" class="btn-whatsapp" onclick="sendOrder()">Confirmar por WhatsApp 📱</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><b>Antojitos Fortul</b><br>Fortul, Arauca - Colombia<br>¡Complices de tus momentos dulces!</p>
+    </footer>
+
+    <script>
+        const menuData = {
+            donas: [
+                { label: "X4 Donitas", price: 6000, priceFruit: 8000 },
+                { label: "X6 Donitas", price: 9000, priceFruit: 11000 },
+                { label: "X9 Donitas", price: 13000, priceFruit: 18000 },
+                { label: "X13 Donitas", price: 17000, priceFruit: 20000 }
+            ],
+            waffles: [
+                { label: "X4 Waffles", price: 10000, priceFruit: 12000 },
+                { label: "X8 Waffles", price: 18000, priceFruit: 22000 },
+                { label: "X12 Waffles", price: 24000, priceFruit: 30000 },
+                { label: "X16 Waffles", price: 30000, priceFruit: 37000 }
+            ]
+        };
+
+        let currentCategory = 'donas';
+
+        function setProduct(cat) {
+            currentCategory = cat;
+            document.getElementById('btnDonas').classList.toggle('active', cat === 'donas');
+            document.getElementById('btnWaffles').classList.toggle('active', cat === 'waffles');
+            fillSizes();
+        }
+
+        function fillSizes() {
+            const s = document.getElementById('sizeSelect');
+            s.innerHTML = '';
+            menuData[currentCategory].forEach((item, i) => s.add(new Option(item.label, i)));
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const idx = document.getElementById('sizeSelect').value;
+            const fruit = document.getElementById('fruitSelect').value === 'yes';
+            const item = menuData[currentCategory][idx];
+            const total = fruit ? item.priceFruit : item.price;
+            document.getElementById('totalDisplay').innerText = `$${total.toLocaleString()}`;
+            return { total, label: item.label };
+        }
+
+        function sendOrder() {
+            const name = document.getElementById('userName').value;
+            const addr = document.getElementById('userAddress').value;
+            const salsa = document.getElementById('salsaSelect').value;
+            const topping = document.getElementById('toppingSelect').value;
+            const { total, label } = calculateTotal();
+            const fruitTxt = document.getElementById('fruitSelect').value === 'yes' ? "CON FRUTA" : "SIN FRUTA";
+
+            if(!name || !addr) { alert("¡Por favor completa los datos de entrega!"); return; }
+
+            const msg = `*NUEVO PEDIDO ANTOJITOS*%0A👤 *Para:* ${name}%0A📍 *Dir:* ${addr}%0A--------------------%0A🛍️ *Pedido:* ${label} (${fruitTxt})%0A🍯 *Salsa:* ${salsa}%0A✨ *Topping:* ${topping}%0A--------------------%0A💰 *TOTAL:* $${total.toLocaleString()}%0A💳 *Pago:* Nequi`;
+            window.open(`https://api.whatsapp.com/send?phone=${document.getElementById('whatsappLine').value}&text=${msg}`);
+        }
+        window.onload = fillSizes;
+    </script>
+</body>
+</html>
